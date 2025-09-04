@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ruleta de Sorteos</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 50px;
+      background: #f0f0f0;
+    }
+    h1 {
+      color: #333;
+    }
+    #participants {
+      width: 300px;
+      height: 150px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      margin: 10px;
+      cursor: pointer;
+    }
+    #winner {
+      margin-top: 20px;
+      font-size: 24px;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+  <h1>Ruleta de Sorteos</h1>
+  <p>Escribe los nombres separados por comas:</p>
+  <textarea id="participants" placeholder="Ej: Juan, Ana, Pedro, María"></textarea><br>
+  <button onclick="sortear()">¡Sortea!</button>
+  <div id="winner"></div>
+
+  <script>
+    function sortear() {
+      const input = document.getElementById('participants').value;
+      const nombres = input.split(',').map(n => n.trim()).filter(n => n !== '');
+      if (nombres.length === 0) {
+        alert("Por favor, ingresa al menos un participante.");
+        return;
+      }
+      const ganador = nombres[Math.floor(Math.random() * nombres.length)];
+      document.getElementById('winner').textContent = `🎉 Ganador: ${ganador} 🎉`;
+    }
+  </script>
+</body>
+</html>
